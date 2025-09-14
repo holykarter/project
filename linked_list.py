@@ -6,7 +6,7 @@ from typing import Any, Callable, Iterable, Iterator, Optional
 @dataclass
 class _Node:
     value: Any
-    next: Optional["_Node"] = None
+    next: Optional[_Node] = None # should make non define error since _node is not define  yet , ( still don't know the point of doing that
 
 class SinglyLinkedList:
     """
@@ -41,36 +41,36 @@ class SinglyLinkedList:
             raise IndexError("index out of range")
         cur = self.head
         for _ in range(index):
-            assert cur is not None
+            assert cur is not None # why an assertion , what happen f is none ( because the code while crush as assertion does)
             cur = cur.next
-        assert cur is not None
+        assert cur is not None # i think only possible case is when  the no node , self.heald = None, i don't knwo if i'm right ( even i don't see the purpose of this line 
         return cur
 
     # ---- Fast O(1) operations ----
-    def prepend(self, value: Any) -> None:
+    def prepend(self, value: Any) -> None: #what this type means ( --. none) 
         """Insert at head in O(1)."""
-        node = _Node(value, self.head)
-        self.head = node
+        node = _Node(value, self.head) # set node.next top the current head
+        self.head = node # set the current head to  the new node so is the head now 
         if self.tail is None:  # first element
             self.tail = node
-        self._len += 1
+        self._len += 1 # what means _lens
 
-    def append(self, value: Any) -> None:
+    def append(self, value: Any) -> None: # there any langauare where a function can return really anything (word) not even any none type 
         """Insert at tail in O(1) with tail pointer."""
         node = _Node(value, None)
-        if self.tail is None:
-            self.head = self.tail = node
+        if self.tail is None: # what in this context in means ! 
+            self.head = self.tail = node 
         else:
-            self.tail.next = node
+            self.tail.next = node #  why self.tail.next and self.tail point to the same node
             self.tail = node
         self._len += 1
 
-    def pop_left(self) -> Any:
+    def pop_left(self) -> Any: #pop beginning
         """Remove from head in O(1)."""
         if self.head is None:
-            raise IndexError("pop_left from empty list")
-        node = self.head
-        self.head = node.next
+            raise IndexError("pop_left from empty list") # i don;t knwo about error 
+        node = self.head # we stock the current node into node ( variable) 
+        self.head = node.next # set the curreant head to the previous node next element
         if self.head is None:  # list became empty
             self.tail = None
         self._len -= 1
@@ -100,7 +100,7 @@ class SinglyLinkedList:
 
     def pop(self) -> Any:
         """Remove last item. O(n) because singly list must find prev of tail."""
-        if self.head is None:
+        if self.head is None: # (1) 
             raise IndexError("pop from empty list")
         if self.head is self.tail:
             val = self.head.value
@@ -111,8 +111,8 @@ class SinglyLinkedList:
         prev = self.head
         while prev.next is not self.tail:
             prev = prev.next
-            assert prev is not None
-        assert self.tail is not None
+            assert prev is not None  #
+        assert self.tail is not None  #  usefull after all
         val = self.tail.value
         prev.next = None
         self.tail = prev
@@ -123,18 +123,18 @@ class SinglyLinkedList:
         """Remove first occurrence of value; return True if found."""
         prev = None
         cur = self.head
-        while cur:
+        while cur: # cur as bool = true so we can use in the loop , can;te explain all 
             if cur.value == value:
                 if prev is None:
                     self.head = cur.next
                 else:
-                    prev.next = cur.next
+                    prev.next = cur.next 
                 if cur is self.tail:
                     self.tail = prev
                 self._len -= 1
                 return True
             prev, cur = cur, cur.next
-        return False
+        return False # in which case we can't return anything
 
     def find(self, predicate: Callable[[Any], bool]) -> Optional[int]:
         """Return index of first value matching predicate; else None."""
@@ -216,3 +216,50 @@ def demo():
     print(" first even index:", idx, "value:", ll.get(idx) if idx is not None else None)
 
 demo()
+
+
+
+''' misconception 
+Great! I’ll explain **only the commented part** (and just what’s needed around it).
+
+```python
+# find node before tail
+prev = self.head
+while prev.next is not self.tail:
+    prev = prev.next
+    assert prev is not None  # <-- your question
+```
+
+### What does `assert prev is not None` mean here?
+
+* `assert <condition>` is a **sanity check** used during development.
+* If the condition is **True**, nothing happens.
+* If the condition is **False**, Python raises an **AssertionError** and **stops** the function right there.
+
+So this line says:
+
+> “After moving `prev` forward, `prev` must **still** be a real node (not `None`). If it’s `None`, something is wrong with the list’s structure or with `self.tail`.”
+
+### Why could `prev` ever become `None`?
+
+* In a **well-formed** singly linked list where `self.tail` is actually the last node and is **reachable** from `self.head`, `prev` should **never** become `None` while searching for the node before `tail`.
+* `prev` would become `None` only if:
+
+  * the list is **corrupted** (e.g., a `.next` is `None` before we reach `tail`), or
+  * `self.tail` is **wrong** (not actually in the chain), or
+  * there’s some logic bug breaking the invariant “tail is the last reachable node from head”.
+
+### What happens *if* `prev` is `None`?
+
+* The `assert prev is not None` **fails** → Python raises **AssertionError** immediately.
+* The loop does **not** “continue” or “stop normally”; the function **aborts** with that error.
+* (Without the `assert`, the **next** loop check `while prev.next ...` would crash anyway with an `AttributeError` because `None` has no `.next`. The `assert` just fails **earlier and more clearly**.)
+
+### One subtle note
+
+* `assert` statements can be **disabled** when running Python with optimizations (`python -O`). In that case, if the structure is bad, you’d likely hit the `AttributeError` on the next `while` check instead.
+
+**Bottom line:**
+That `assert` is a **defensive invariant check**: in a correct list, `prev` should never be `None` while walking toward `tail`. If it is, we raise an error immediately because the data structure invariants are broken.
+
+'''
