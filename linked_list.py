@@ -32,7 +32,7 @@ class SinglyLinkedList:
             cur = cur.next
 
     def __repr__(self) -> str:
-        return f"SinglyLinkedList([{', '.join(repr(x) for x in self)}])"
+        return f"SinglyLinkedList([{'-> '.join(repr(x) for x in self)}])"
 
     # ---- Core helpers ----
     def _node_at(self, index: int) -> _Node:
@@ -97,6 +97,7 @@ class SinglyLinkedList:
         node = _Node(value, prev.next)
         prev.next = node
         self._len += 1
+        # why thre no return here 
 
     def pop(self) -> Any:
         """Remove last item. O(n) because singly list must find prev of tail."""
@@ -151,7 +152,7 @@ class SinglyLinkedList:
         """In-place O(n), O(1) extra space."""
         prev = None
         cur = self.head
-        self.tail = self.head
+        self.tail =  
         while cur:
             nxt = cur.next
             cur.next = prev
@@ -216,3 +217,4 @@ def demo():
     print(" first even index:", idx, "value:", ll.get(idx) if idx is not None else None)
 
 demo()
+
