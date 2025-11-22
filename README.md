@@ -1,3 +1,122 @@
+# JavaScript Projects List
+
+A comprehensive collection of JavaScript projects organized by difficulty level.
+
+## Projects Table
+
+| Sr. No. | Project Name | Level |
+|---------|-------------|-------|
+| 1 | Price Range Slider with Min-Max Input | Beginner |
+| 2 | Lorem Ipsum Generator | Beginner |
+| 3 | Data Export and Import | Beginner |
+| 4 | GitHub Profile Search | Intermediate |
+| 5 | Toast Notification | Beginner |
+| 6 | Bookmark Landing Page | Intermediate |
+| 7 | Multi-Step Progress Bar | Intermediate |
+| 8 | Button Loading Animation | Beginner |
+| 9 | Animated Click Effect | Beginner |
+| 10 | Create a Pagination | Beginner |
+| 11 | Notes App Design | Intermediate |
+| 12 | Popup Box Design | Beginner |
+| 13 | Prime Number Finder | Beginner |
+| 14 | Anagram Checker App | Beginner |
+| 15 | Anagram Counter | Beginner |
+| 16 | Password Strength Checker | Beginner |
+| 17 | Wikipedia Search | Beginner |
+| 18 | Quiz App with Timer | Intermediate |
+| 19 | Autoplay Carousel | Intermediate |
+| 20 | Letter Hover Effect | Intermediate |
+| 21 | Expense Tracker | Intermediate |
+| 22 | Table Sort Pro | Intermediate |
+| 23 | Dynamic Resume Builder | Intermediate |
+| 24 | Star Rating Design | Beginner |
+| 25 | Employee Database Management System | Advanced |
+| 26 | Password Generator App | Beginner |
+| 27 | Age Calculator | Beginner |
+| 28 | Nested Chat Comments | Intermediate |
+| 29 | Number System Converter | Intermediate |
+| 30 | OTP Input Field | Beginner |
+| 31 | Word Guessing Game | Intermediate |
+| 32 | Calculator Design | Beginner |
+| 33 | Length Converter | Beginner |
+| 34 | Aspect Ratio Calculator | Beginner |
+| 35 | Simple Counter Design | Beginner |
+| 36 | Landing page | Intermediate |
+| 37 | Simple Calendar | Beginner |
+| 38 | Link tree | Intermediate |
+| 39 | Stack Visualizer | Advanced |
+| 40 | Responsive Admin Dashboard | Advanced |
+| 41 | Responsive Sliding Login & Registration Form | Advanced |
+| 42 | Word and Character Counter | Beginner |
+| 43 | Multiplication Quiz Webapp | Beginner |
+| 44 | Create a Stopwatch | Beginner |
+| 45 | Temperature Converter | Beginner |
+| 46 | Randomly Change Image Color | Beginner |
+| 47 | Tap-the-Geek Game | Intermediate |
+| 48 | Simple Image Editor | Advanced |
+| 49 | Pay Role Management Webpage | Advanced |
+| 50 | Sentence Translator | Advanced |
+| 51 | Image Slider | Beginner |
+| 52 | Percentage calculator | Beginner |
+| 53 | Dark Mode for Websites | Beginner |
+| 54 | Student Grade Calculator | Beginner |
+| 55 | Navigation Menu | Beginner |
+| 56 | Incremental and Decremental Counter | Beginner |
+| 57 | Analog Clock | Beginner |
+| 58 | Hit the Mouse Game | Beginner |
+| 59 | Expanding Cards | Beginner |
+| 60 | Tip Calculator | Beginner |
+| 61 | Image Gallery | Beginner |
+| 62 | Loan Calculator | Beginner |
+| 63 | BMI Calculator | Beginner |
+| 64 | Rock, Paper, and Scissor Game | Beginner |
+| 65 | Hex Color Generator | Beginner |
+| 66 | Background Color Changer | Beginner |
+| 67 | Crack-The-Code Game | Beginner |
+| 68 | Dragon's World Game | Beginner |
+| 69 | Tic-Tac-Toe Game | Beginner |
+| 70 | Binary Calculator | Beginner |
+| 71 | Gallery Viewer | Beginner |
+| 72 | Emoji Generator | Beginner |
+| 73 | Word Scramble Game | Beginner |
+| 74 | Search Bar Design | Beginner |
+| 75 | Create a Coin Flip | Beginner |
+| 76 | QR Code Generator | Beginner |
+| 77 | Image Resizer and Compressor Tool | Beginner |
+| 78 | Digital Clock | Beginner |
+| 79 | QR Code Scanner or Reader | Beginner |
+| 80 | Task Scheduler | Beginner |
+| 81 | Spy Number Checker | Beginner |
+| 82 | Mobile Toggle Navigation | Beginner |
+| 83 | Unicode Character Value | Beginner |
+| 84 | Random Password Generator | Beginner |
+| 85 | Show and Hide Password | Beginner |
+| 86 | Random Number Generator | Intermediate |
+| 87 | JavaScript Carousel | Intermediate |
+| 88 | Palindrome Checker App | Intermediate |
+| 89 | Budget Management Tool | Intermediate |
+| 90 | Portfolio Website | Intermediate |
+| 91 | Payroll Management Webpage | Advanced |
+| 92 | Text to Speech Convertor | Advanced |
+| 93 | AI Image Generator Website | Advanced |
+| 94 | Mouse Move Parallax Effects | Intermediate |
+| 95 | Detect Internet Speed Test | Intermediate |
+| 96 | Task Tracker Project | Intermediate |
+| 97 | Online Grocery Website | Advanced |
+| 98 | Joke Generator App | Advanced |
+| 99 | Online Cake Shop Website | Advanced |
+
+## Project Count by Level
+
+- **Beginner**: 58 projects
+- **Intermediate**: 28 projects
+- **Advanced**: 13 projects
+
+**Total Projects**: 99
+
+---
+
+*Use this list to practice and improve your JavaScript skills progressively!*
 #  
 projects  
 
